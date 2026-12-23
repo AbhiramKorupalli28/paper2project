@@ -107,7 +107,6 @@ def _call_gemini(prompt: str, system_instruction: str = "") -> tuple[dict[str, A
 
 
 def _call_openai(prompt: str, system_instruction: str = "") -> tuple[dict[str, Any] | None, str]:
-    global _LAST_LLM_ERROR
     try:
         messages = []
         if system_instruction:
@@ -130,14 +129,8 @@ def _call_openai(prompt: str, system_instruction: str = "") -> tuple[dict[str, A
             resp.raise_for_status()
             data = resp.json()
             text = data["choices"][0]["message"]["content"]
-            parsed = _extract_json_block(text)
-            if not parsed:
-                _LAST_LLM_ERROR = f"OpenAI ({settings.OPENAI_MODEL}) returned non-JSON text."
-                return None, ""
-            _LAST_LLM_ERROR = ""
-            return parsed, f"openai:{settings.OPENAI_MODEL}"
+            return _extract_json_block(text), f"openai:{settings.OPENAI_MODEL}"
     except Exception as exc:
-        _LAST_LLM_ERROR = f"OpenAI ({settings.OPENAI_MODEL}) error: {exc}"
         logger.warning("OpenAI API call failed: %s", exc)
         return None, ""
 
