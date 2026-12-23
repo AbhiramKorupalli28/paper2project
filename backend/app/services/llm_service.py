@@ -69,7 +69,15 @@ def get_active_llm_status() -> dict[str, Any]:
     }
 
 
+_LAST_LLM_ERROR: str = ""
+
+
+def get_last_llm_error() -> str:
+    return _LAST_LLM_ERROR
+
+
 def _call_gemini(prompt: str, system_instruction: str = "") -> tuple[dict[str, Any] | None, str]:
+    global _LAST_LLM_ERROR
     try:
         from google import genai
         from google.genai import types
@@ -86,8 +94,14 @@ def _call_gemini(prompt: str, system_instruction: str = "") -> tuple[dict[str, A
             config=cfg,
         )
         text = getattr(resp, "text", "") or ""
-        return _extract_json_block(text), f"gemini:{settings.GEMINI_MODEL}"
+        parsed = _extract_json_block(text)
+        if not parsed:
+            _LAST_LLM_ERROR = f"Gemini ({settings.GEMINI_MODEL}) returned non-JSON text."
+            return None, ""
+        _LAST_LLM_ERROR = ""
+        return parsed, f"gemini:{settings.GEMINI_MODEL}"
     except Exception as exc:
+        _LAST_LLM_ERROR = f"Gemini ({settings.GEMINI_MODEL}) error: {exc}"
         logger.warning("Gemini API call failed: %s", exc)
         return None, ""
 

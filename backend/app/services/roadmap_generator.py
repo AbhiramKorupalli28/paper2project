@@ -11,7 +11,7 @@ from app.schemas.pipeline import (
     PaperRecord,
     RoadmapResult,
 )
-from app.services.llm_service import generate_json
+from app.services.llm_service import generate_json, get_last_llm_error
 
 logger = logging.getLogger(__name__)
 
@@ -146,8 +146,14 @@ def _fallback_roadmap(
         generation_mode="nlp_fallback",
         model_used="evidence-grounded-template",
         warnings=[
-            "No LLM API key (GEMINI_API_KEY / OPENAI_API_KEY) or Ollama server was detected. "
-            "Roadmap was synthesized directly from the actual retrieved papers, component similarities, and ML prediction."
+            (
+                f"LLM call failed ({get_last_llm_error()}). Roadmap was synthesized directly from the actual retrieved papers, component similarities, and ML prediction."
+                if get_last_llm_error()
+                else (
+                    "No LLM API key (GEMINI_API_KEY / OPENAI_API_KEY) or Ollama server was detected. "
+                    "Roadmap was synthesized directly from the actual retrieved papers, component similarities, and ML prediction."
+                )
+            )
         ],
     )
 

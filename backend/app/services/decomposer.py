@@ -5,7 +5,7 @@ import logging
 import re
 
 from app.schemas.pipeline import DecompositionResult
-from app.services.llm_service import generate_json
+from app.services.llm_service import generate_json, get_last_llm_error
 from app.utils.text_utils import VALID_DOMAINS, classify_domain, extract_keywords
 
 logger = logging.getLogger(__name__)
@@ -67,9 +67,14 @@ def _deterministic_decompose(title: str, idea_text: str) -> DecompositionResult:
         f"Modular prototype integrating data ingestion, core analysis ({', '.join(keywords[:4]) or 'core model'}), evaluation metrics, and user-facing reporting.",
     )
 
+    last_err = get_last_llm_error()
     warnings = [
-        "No LLM API key (GEMINI_API_KEY / OPENAI_API_KEY) or local Ollama server was detected. "
-        "Decomposition used deterministic extractive NLP. Configure an LLM in .env for deeper semantic decomposition."
+        f"LLM call failed ({last_err}). Fell back to deterministic extractive NLP."
+        if last_err
+        else (
+            "No LLM API key (GEMINI_API_KEY / OPENAI_API_KEY) or local Ollama server was detected. "
+            "Decomposition used deterministic extractive NLP. Configure an LLM in .env for deeper semantic decomposition."
+        )
     ]
     if len(idea_text.split()) < 20:
         warnings.append(
