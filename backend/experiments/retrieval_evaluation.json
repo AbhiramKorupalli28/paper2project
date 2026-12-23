@@ -1,0 +1,582 @@
+{
+  "generated_at": "2026-12-23T06:52:51.710734+00:00",
+  "corpus_size": 10000,
+  "num_queries": 15,
+  "pool_k": 50,
+  "alpha_hybrid": 0.65,
+  "cocitation_weight": 0.15,
+  "summary": [
+    {
+      "method": "Method 1: Semantic-Only",
+      "precision@10": 0.9867,
+      "recall@10": 0.2041,
+      "ndcg@10": 0.9183,
+      "mrr": 1.0
+    },
+    {
+      "method": "Method 2: Semantic + Bibliographic",
+      "precision@10": 0.9933,
+      "recall@10": 0.2055,
+      "ndcg@10": 0.9116,
+      "mrr": 1.0
+    },
+    {
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "precision@10": 0.9933,
+      "recall@10": 0.2055,
+      "ndcg@10": 0.9001,
+      "mrr": 1.0
+    }
+  ],
+  "per_domain": [
+    {
+      "domain": "Health Sciences",
+      "method": "Method 1: Semantic-Only",
+      "precision@10": 1.0,
+      "recall@10": 0.2032,
+      "ndcg@10": 0.9047,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Life Sciences",
+      "method": "Method 1: Semantic-Only",
+      "precision@10": 0.95,
+      "recall@10": 0.1935,
+      "ndcg@10": 0.9175,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Physical Sciences",
+      "method": "Method 1: Semantic-Only",
+      "precision@10": 1.0,
+      "recall@10": 0.2176,
+      "ndcg@10": 0.9004,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Social Sciences",
+      "method": "Method 1: Semantic-Only",
+      "precision@10": 1.0,
+      "recall@10": 0.2014,
+      "ndcg@10": 0.9614,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Health Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "precision@10": 1.0,
+      "recall@10": 0.2032,
+      "ndcg@10": 0.8949,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Life Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "precision@10": 0.975,
+      "recall@10": 0.1989,
+      "ndcg@10": 0.9215,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Physical Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "precision@10": 1.0,
+      "recall@10": 0.2176,
+      "ndcg@10": 0.8869,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Social Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "precision@10": 1.0,
+      "recall@10": 0.2014,
+      "ndcg@10": 0.9537,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Health Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "precision@10": 1.0,
+      "recall@10": 0.2032,
+      "ndcg@10": 0.8695,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Life Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "precision@10": 0.975,
+      "recall@10": 0.1989,
+      "ndcg@10": 0.9188,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Physical Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "precision@10": 1.0,
+      "recall@10": 0.2176,
+      "ndcg@10": 0.8869,
+      "mrr": 1.0
+    },
+    {
+      "domain": "Social Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "precision@10": 1.0,
+      "recall@10": 0.2014,
+      "ndcg@10": 0.9337,
+      "mrr": 1.0
+    }
+  ],
+  "per_query": [
+    {
+      "query_id": "Q01",
+      "domain": "Physical Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2703,
+      "ndcg@10": 0.6944,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q01",
+      "domain": "Physical Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2703,
+      "ndcg@10": 0.6944,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q01",
+      "domain": "Physical Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 257,
+      "precision@10": 1.0,
+      "recall@10": 0.2703,
+      "ndcg@10": 0.6944,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q02",
+      "domain": "Physical Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q02",
+      "domain": "Physical Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q02",
+      "domain": "Physical Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 619,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q03",
+      "domain": "Physical Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q03",
+      "domain": "Physical Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q03",
+      "domain": "Physical Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 231,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q04",
+      "domain": "Physical Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.9074,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q04",
+      "domain": "Physical Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.8533,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q04",
+      "domain": "Physical Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 258,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.8533,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q05",
+      "domain": "Health Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q05",
+      "domain": "Health Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.9368,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q05",
+      "domain": "Health Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 247,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.8926,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q06",
+      "domain": "Health Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q06",
+      "domain": "Health Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q06",
+      "domain": "Health Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 225,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q07",
+      "domain": "Health Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.9074,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q07",
+      "domain": "Health Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.9432,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q07",
+      "domain": "Health Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 233,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.8988,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q08",
+      "domain": "Health Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2128,
+      "ndcg@10": 0.7113,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q08",
+      "domain": "Health Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2128,
+      "ndcg@10": 0.6996,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q08",
+      "domain": "Health Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 81,
+      "precision@10": 1.0,
+      "recall@10": 0.2128,
+      "ndcg@10": 0.6868,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q09",
+      "domain": "Life Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.8879,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q09",
+      "domain": "Life Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.8926,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q09",
+      "domain": "Life Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 564,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 0.88,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q10",
+      "domain": "Life Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q10",
+      "domain": "Life Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q10",
+      "domain": "Life Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 744,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q11",
+      "domain": "Life Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 0.8,
+      "recall@10": 0.1739,
+      "ndcg@10": 0.782,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q11",
+      "domain": "Life Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 0.9,
+      "recall@10": 0.1957,
+      "ndcg@10": 0.7935,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q11",
+      "domain": "Life Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 129,
+      "precision@10": 0.9,
+      "recall@10": 0.1957,
+      "ndcg@10": 0.7953,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q12",
+      "domain": "Life Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q12",
+      "domain": "Life Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q12",
+      "domain": "Life Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 207,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q13",
+      "domain": "Social Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q13",
+      "domain": "Social Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q13",
+      "domain": "Social Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 165,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q14",
+      "domain": "Social Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q14",
+      "domain": "Social Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q14",
+      "domain": "Social Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 272,
+      "precision@10": 1.0,
+      "recall@10": 0.2,
+      "ndcg@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q15",
+      "domain": "Social Sciences",
+      "method": "Method 1: Semantic-Only",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2041,
+      "ndcg@10": 0.8842,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q15",
+      "domain": "Social Sciences",
+      "method": "Method 2: Semantic + Bibliographic",
+      "cocitation_pairs": 0,
+      "precision@10": 1.0,
+      "recall@10": 0.2041,
+      "ndcg@10": 0.8611,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "Q15",
+      "domain": "Social Sciences",
+      "method": "Method 3: Semantic + Bibliographic + Co-citation",
+      "cocitation_pairs": 526,
+      "precision@10": 1.0,
+      "recall@10": 0.2041,
+      "ndcg@10": 0.801,
+      "mrr": 1.0
+    }
+  ],
+  "judgment_methodology": "Pooled graded relevance judgments (0=not relevant, 1=partially relevant, 2=highly relevant) generated via transparent, reproducible multi-term + domain criteria across the top-50 candidate pool. Human expert re-annotation is recommended for camera-ready publication."
+}

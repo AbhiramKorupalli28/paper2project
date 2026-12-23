@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8f7f4;
+    color: #141413;
+  }
+
+  body {
+    @apply font-sans bg-[#f8f7f4] text-[#141413] overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-[#141413];
+  }
+}
+
+/* Subtle paper grain texture */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle architectural draft grid */
+.tech-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.03) 1px, transparent 1px);
+}
+
+/* Tactile editorial card */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #e4e1d9;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 12px 32px -20px rgba(20, 20, 19, 0.08);
+}
+
+.glass-panel-hover {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: #c8c4b8;
+  box-shadow: 0 2px 6px rgba(20, 20, 19, 0.05), 0 18px 36px -22px rgba(20, 20, 19, 0.14);
+}
+
+/* Fluid editorial typography */
+.hero-title {
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.page-title {
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f7f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d0c6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b4afa1;
+}
+
+@media print {
+  .no-print, .noise-overlay {
+    display: none !important;
+  }
+  html, body {
+    background: white !important;
+    color: #141413 !important;
+  }
+  .glass-panel {
+    background: white !important;
+    border: 1px solid #d4d0c6 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}

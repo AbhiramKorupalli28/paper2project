@@ -1,0 +1,199 @@
+{
+  "generated_at": "2026-12-23T06:57:00.600184+00:00",
+  "dataset": "M2L-Lab/Novelty-Reviewer-Dataset (arXiv:2602.06054, CC BY-NC 4.0)",
+  "samples_raw": 5000,
+  "samples_after_dedup": 4992,
+  "samples_used": 2000,
+  "class_distribution": {
+    "Low / Derivative Novelty": 223,
+    "Incremental / Limited Novelty": 517,
+    "Moderate / Solid Novelty": 1190,
+    "High / Breakthrough Novelty": 70
+  },
+  "split_sizes": {
+    "train": 1400,
+    "val": 300,
+    "test": 300
+  },
+  "random_seed": 42,
+  "selected_model": "XGBoost",
+  "models": {
+    "Random Forest": {
+      "val_macro_f1": 0.2552,
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 4
+      },
+      "test": {
+        "model_name": "Random Forest",
+        "accuracy": 0.4733,
+        "macro_precision": 0.2558,
+        "macro_recall": 0.2497,
+        "macro_f1": 0.2475,
+        "weighted_f1": 0.4457,
+        "per_class_f1": {
+          "Low / Derivative Novelty": 0.0,
+          "Incremental / Limited Novelty": 0.2055,
+          "Moderate / Solid Novelty": 0.6512,
+          "High / Breakthrough Novelty": 0.1333
+        },
+        "confusion_matrix": [
+          [
+            0,
+            13,
+            21,
+            0
+          ],
+          [
+            7,
+            15,
+            54,
+            1
+          ],
+          [
+            11,
+            39,
+            126,
+            3
+          ],
+          [
+            0,
+            2,
+            7,
+            1
+          ]
+        ],
+        "classification_report": {
+          "Low / Derivative Novelty": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 34.0
+          },
+          "Incremental / Limited Novelty": {
+            "precision": 0.21739130434782608,
+            "recall": 0.19480519480519481,
+            "f1-score": 0.2054794520547945,
+            "support": 77.0
+          },
+          "Moderate / Solid Novelty": {
+            "precision": 0.6057692307692307,
+            "recall": 0.7039106145251397,
+            "f1-score": 0.6511627906976745,
+            "support": 179.0
+          },
+          "High / Breakthrough Novelty": {
+            "precision": 0.2,
+            "recall": 0.1,
+            "f1-score": 0.13333333333333333,
+            "support": 10.0
+          },
+          "accuracy": 0.47333333333333333,
+          "macro avg": {
+            "precision": 0.2557901337792642,
+            "recall": 0.2496789523325836,
+            "f1-score": 0.24749389402145056,
+            "support": 300.0
+          },
+          "weighted avg": {
+            "precision": 0.42390607580824974,
+            "recall": 0.47333333333333333,
+            "f1-score": 0.44571130225478756,
+            "support": 300.0
+          }
+        }
+      }
+    },
+    "XGBoost": {
+      "val_macro_f1": 0.1975,
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85
+      },
+      "test": {
+        "model_name": "XGBoost",
+        "accuracy": 0.4133,
+        "macro_precision": 0.2556,
+        "macro_recall": 0.2498,
+        "macro_f1": 0.2515,
+        "weighted_f1": 0.4207,
+        "per_class_f1": {
+          "Low / Derivative Novelty": 0.0952,
+          "Incremental / Limited Novelty": 0.2184,
+          "Moderate / Solid Novelty": 0.5872,
+          "High / Breakthrough Novelty": 0.1053
+        },
+        "confusion_matrix": [
+          [
+            3,
+            13,
+            16,
+            2
+          ],
+          [
+            10,
+            19,
+            46,
+            2
+          ],
+          [
+            15,
+            59,
+            101,
+            4
+          ],
+          [
+            1,
+            6,
+            2,
+            1
+          ]
+        ],
+        "classification_report": {
+          "Low / Derivative Novelty": {
+            "precision": 0.10344827586206896,
+            "recall": 0.08823529411764706,
+            "f1-score": 0.09523809523809523,
+            "support": 34.0
+          },
+          "Incremental / Limited Novelty": {
+            "precision": 0.1958762886597938,
+            "recall": 0.24675324675324675,
+            "f1-score": 0.21839080459770116,
+            "support": 77.0
+          },
+          "Moderate / Solid Novelty": {
+            "precision": 0.6121212121212121,
+            "recall": 0.5642458100558659,
+            "f1-score": 0.5872093023255814,
+            "support": 179.0
+          },
+          "High / Breakthrough Novelty": {
+            "precision": 0.1111111111111111,
+            "recall": 0.1,
+            "f1-score": 0.10526315789473684,
+            "support": 10.0
+          },
+          "accuracy": 0.41333333333333333,
+          "macro avg": {
+            "precision": 0.2556392219385465,
+            "recall": 0.24980858773168993,
+            "f1-score": 0.2515253400140287,
+            "support": 300.0
+          },
+          "weighted avg": {
+            "precision": 0.4309350789564085,
+            "recall": 0.41333333333333333,
+            "f1-score": 0.4207242796244823,
+            "support": 300.0
+          }
+        }
+      }
+    }
+  },
+  "notes": "Features extracted using Stage 4A Sentence-BERT component similarities against the 10,000-paper OpenAlex corpus. Honest test metrics reported without artificial balancing of the test split."
+}

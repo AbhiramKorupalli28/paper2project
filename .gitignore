@@ -1,0 +1,24 @@
+# Environment
+.env
+.env.local
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+node_modules/
+dist/
+build/
+
+# Large generated artifacts (keep small metadata/reports tracked)
+backend/embeddings/chroma_db/
+backend/embeddings/*.npy
+backend/datasets/raw/
+backend/datasets/novelty_raw/
+backend/datasets/*.db
+backend/datasets/*.db-shm
+backend/datasets/*.db-wal
+backend/datasets/*.jsonl
+*.log
+.DS_Store
+Thumbs.db

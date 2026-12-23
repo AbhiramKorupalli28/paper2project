@@ -1,0 +1,4 @@
+method,precision@10,recall@10,ndcg@10,mrr
+Method 1: Semantic-Only,0.9867,0.2041,0.9183,1.0
+Method 2: Semantic + Bibliographic,0.9933,0.2055,0.9116,1.0
+Method 3: Semantic + Bibliographic + Co-citation,0.9933,0.2055,0.9001,1.0

@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-23T06:38:43.490851+00:00",
+  "sources": {
+    "openalex": 10000
+  },
+  "target_unique_papers": 10000,
+  "total_collected_records": 10159,
+  "unique_papers_after_deduplication": 10000,
+  "duplicate_records_removed": 135,
+  "missing_values": {
+    "missing_abstracts": 0,
+    "missing_dois": 572,
+    "missing_authors": 59,
+    "missing_references": 894,
+    "missing_citation_counts": 0
+  },
+  "domain_distribution": {
+    "Physical Sciences": 2500,
+    "Health Sciences": 2500,
+    "Life Sciences": 2500,
+    "Social Sciences": 2500
+  },
+  "publication_year_distribution": {
+    "2018": 651,
+    "2019": 696,
+    "2020": 901,
+    "2021": 1010,
+    "2022": 1043,
+    "2023": 1191,
+    "2024": 1414,
+    "2025": 1600,
+    "2026": 1494
+  },
+  "abstract_word_count_stats": {
+    "min": 1.0,
+    "max": 4330.0,
+    "mean": 221.05,
+    "median": 195.0,
+    "p90": 304.0
+  },
+  "citation_count_stats": {
+    "min": 0.0,
+    "max": 53089.0,
+    "mean": 114.99,
+    "median": 14.0,
+    "p90": 232.0
+  },
+  "limitations": [
+    "Primary bulk corpus sourced from OpenAlex API (with live arXiv and Semantic Scholar enrichment enabled at query time)."
+  ]
+}

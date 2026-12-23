@@ -1,0 +1,136 @@
+"""FastAPI REST routes exposing all 5 stages and the complete Paper2Project pipeline."""
+from __future__ import annotations
+
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+from fastapi import APIRouter, HTTPException, Query
+from fastapi.responses import Response
+
+from app.core.config import settings
+from app.core.database import get_analysis, get_corpus_stats, list_analyses
+from app.schemas.pipeline import (
+    DecomposeRequest,
+    DecompositionResult,
+    FullPipelineResponse,
+    IdeaInputRequest,
+    NoveltyAnalysisResult,
+    RoadmapRequest,
+    RoadmapResult,
+)
+from app.services.decomposer import decompose_idea
+from app.services.embeddings import index_corpus_status
+from app.services.llm_service import get_active_llm_status
+from app.services.novelty_predictor import get_model_status
+from app.services.pipeline_service import run_full_pipeline
+from app.services.report_service import build_pdf_report
+
+logger = logging.getLogger(__name__)
+router = APIRouter(prefix="/api", tags=["Paper2Project"])
+
+
+@router.get("/health")
+def health_check() -> dict[str, Any]:
+    return {
+        "status": "ok",
+        "app": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "llm": get_active_llm_status(),
+        "corpus": get_corpus_stats(),
+        "vector_index": index_corpus_status(),
+        "novelty_model": get_model_status(),
+    }
+
+
+@router.get("/corpus/stats")
+def corpus_stats() -> dict[str, Any]:
+    stats = get_corpus_stats()
+    quality_path = Path(settings.DATASETS_DIR) / "corpus_quality_report.json"
+    quality_report = None
+    if quality_path.exists():
+        try:
+            with open(quality_path, "r", encoding="utf-8") as f:
+                quality_report = json.load(f)
+        except Exception:
+            pass
+    return {
+        "corpus": stats,
+        "vector_index": index_corpus_status(),
+        "quality_report": quality_report,
+    }
+
+
+@router.get("/experiments/summary")
+def experiments_summary() -> dict[str, Any]:
+    exp_dir = Path(settings.EXPERIMENTS_DIR)
+    out: dict[str, Any] = {}
+    for name in ("retrieval_evaluation.json", "novelty_model_evaluation.json"):
+        p = exp_dir / name
+        if p.exists():
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    out[name.replace(".json", "")] = json.load(f)
+            except Exception:
+                pass
+    return out
+
+
+@router.post("/stage1/decompose", response_model=DecompositionResult)
+def api_decompose(req: DecomposeRequest) -> DecompositionResult:
+    try:
+        return decompose_idea(req.title, req.idea_text)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.post("/pipeline/analyze", response_model=FullPipelineResponse)
+def api_run_pipeline(req: IdeaInputRequest) -> FullPipelineResponse:
+    try:
+        return run_full_pipeline(req)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.exception("Pipeline failed: %s", exc)
+        raise HTTPException(status_code=500, detail=f"Pipeline error: {exc}") from exc
+
+
+@router.get("/analyses")
+def api_list_analyses(limit: int = Query(20, ge=1, le=100)) -> list[dict[str, Any]]:
+    return list_analyses(limit=limit)
+
+
+@router.get("/analyses/{analysis_id}")
+def api_get_analysis(analysis_id: str) -> dict[str, Any]:
+    record = get_analysis(analysis_id)
+    if not record:
+        raise HTTPException(status_code=404, detail=f"Analysis '{analysis_id}' not found.")
+    return record
+
+
+@router.get("/analyses/{analysis_id}/report.pdf")
+def api_download_pdf_report(analysis_id: str) -> Response:
+    record = get_analysis(analysis_id)
+    if not record:
+        raise HTTPException(status_code=404, detail=f"Analysis '{analysis_id}' not found.")
+    pdf_bytes = build_pdf_report(record)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="paper2project_report_{analysis_id}.pdf"'
+        },
+    )
+
+
+@router.post("/stage5/roadmap", response_model=RoadmapResult)
+def api_generate_roadmap(req: RoadmapRequest) -> RoadmapResult:
+    from app.schemas.pipeline import PaperRecord
+    from app.services.roadmap_generator import generate_roadmap
+
+    dec = DecompositionResult(**req.decomposition)
+    nov = NoveltyAnalysisResult(**req.novelty_analysis)
+    top_p = [PaperRecord(**p) for p in req.top_papers]
+    anc_p = [PaperRecord(**p) for p in req.anchor_papers]
+    return generate_roadmap(req.title, req.idea_text, dec, top_p, anc_p, nov)

@@ -1,0 +1,64 @@
+{
+  "best_model_name": "XGBoost",
+  "best_hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85
+  },
+  "version": "1.0.0",
+  "trained_at": "2026-12-23T06:57:00.599042+00:00",
+  "random_seed": 42,
+  "dataset_source": "M2L-Lab/Novelty-Reviewer-Dataset (arXiv:2602.06054, CC BY-NC 4.0)",
+  "original_label_mapping": {
+    "-1": 0,
+    "0": 1,
+    "1": 2,
+    "2": 3
+  },
+  "class_labels": {
+    "0": "Low / Derivative Novelty",
+    "1": "Incremental / Limited Novelty",
+    "2": "Moderate / Solid Novelty",
+    "3": "High / Breakthrough Novelty"
+  },
+  "feature_names": [
+    "p_max_sim",
+    "p_mean_sim",
+    "o_max_sim",
+    "o_mean_sim",
+    "m_max_sim",
+    "m_mean_sim",
+    "t_max_sim",
+    "t_mean_sim",
+    "f_max_sim",
+    "f_mean_sim",
+    "overall_max_sim",
+    "overall_mean_sim",
+    "citation_density",
+    "log_citation_density",
+    "avg_year",
+    "year_spread",
+    "corpus_neighbor_count"
+  ],
+  "samples_used": 2000,
+  "split_sizes": {
+    "train": 1400,
+    "val": 300,
+    "test": 300
+  },
+  "class_distribution": {
+    "Low / Derivative Novelty": 223,
+    "Incremental / Limited Novelty": 517,
+    "Moderate / Solid Novelty": 1190,
+    "High / Breakthrough Novelty": 70
+  },
+  "test_metrics": {
+    "accuracy": 0.4133,
+    "macro_precision": 0.2556,
+    "macro_recall": 0.2498,
+    "macro_f1": 0.2515,
+    "weighted_f1": 0.4207
+  }
+}
