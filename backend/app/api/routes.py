@@ -33,14 +33,29 @@ router = APIRouter(prefix="/api", tags=["Paper2Project"])
 
 @router.get("/health")
 def health_check() -> dict[str, Any]:
+    corpus_info: dict[str, Any] = {"total_papers": 0}
+    vec_info: dict[str, Any] = {"embedding_model": settings.EMBEDDING_MODEL, "numpy_index_count": 0, "chromadb_count": 0}
+    model_info: dict[str, Any] = {"loaded": False}
+    try:
+        corpus_info = get_corpus_stats()
+    except Exception as exc:
+        logger.warning("Health corpus check failed: %s", exc)
+    try:
+        vec_info = index_corpus_status()
+    except Exception as exc:
+        logger.warning("Health vector index check failed: %s", exc)
+    try:
+        model_info = get_model_status()
+    except Exception as exc:
+        logger.warning("Health novelty model check failed: %s", exc)
     return {
         "status": "ok",
         "app": settings.APP_NAME,
         "version": settings.APP_VERSION,
         "llm": get_active_llm_status(),
-        "corpus": get_corpus_stats(),
-        "vector_index": index_corpus_status(),
-        "novelty_model": get_model_status(),
+        "corpus": corpus_info,
+        "vector_index": vec_info,
+        "novelty_model": model_info,
     }
 
 
