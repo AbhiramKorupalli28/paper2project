@@ -78,32 +78,66 @@ def get_last_llm_error() -> str:
 
 def _call_gemini(prompt: str, system_instruction: str = "") -> tuple[dict[str, Any] | None, str]:
     global _LAST_LLM_ERROR
+    import time
+
     try:
         from google import genai
         from google.genai import types
-
-        client = genai.Client(api_key=settings.GEMINI_API_KEY)
-        cfg = types.GenerateContentConfig(
-            temperature=0.2,
-            response_mime_type="application/json",
-            system_instruction=system_instruction or None,
-        )
-        resp = client.models.generate_content(
-            model=settings.GEMINI_MODEL,
-            contents=prompt,
-            config=cfg,
-        )
-        text = getattr(resp, "text", "") or ""
-        parsed = _extract_json_block(text)
-        if not parsed:
-            _LAST_LLM_ERROR = f"Gemini ({settings.GEMINI_MODEL}) returned non-JSON text."
-            return None, ""
-        _LAST_LLM_ERROR = ""
-        return parsed, f"gemini:{settings.GEMINI_MODEL}"
     except Exception as exc:
-        _LAST_LLM_ERROR = f"Gemini ({settings.GEMINI_MODEL}) error: {exc}"
-        logger.warning("Gemini API call failed: %s", exc)
+        _LAST_LLM_ERROR = f"google-genai import error: {exc}"
         return None, ""
+
+    candidate_models = list(
+        dict.fromkeys(
+            [
+                settings.GEMINI_MODEL,
+                "gemini-3.5-flash-lite",
+                "gemini-3.5-flash",
+                "gemini-2.5-flash-lite",
+            ]
+        )
+    )
+    client = genai.Client(api_key=settings.GEMINI_API_KEY)
+    cfg = types.GenerateContentConfig(
+        temperature=0.2,
+        response_mime_type="application/json",
+        system_instruction=system_instruction or None,
+    )
+
+    last_exc: Exception | None = None
+    for model_name in candidate_models:
+        for attempt in range(2):
+            try:
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=cfg,
+                )
+                text = getattr(resp, "text", "") or ""
+                parsed = _extract_json_block(text)
+                if not parsed:
+                    _LAST_LLM_ERROR = f"Gemini ({model_name}) returned non-JSON text."
+                    break
+                _LAST_LLM_ERROR = ""
+                return parsed, f"gemini:{model_name}"
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc)
+                logger.warning("Gemini API call failed (%s, attempt %d): %s", model_name, attempt + 1, exc)
+                if any(tok in msg for tok in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED")):
+                    if attempt == 0:
+                        time.sleep(1.5)
+                        continue
+                    # Move on to next fallback model
+                    break
+                if "404" in msg or "NOT_FOUND" in msg:
+                    # Skip unavailable model immediately
+                    break
+                _LAST_LLM_ERROR = f"Gemini ({model_name}) error: {exc}"
+                return None, ""
+
+    _LAST_LLM_ERROR = f"Gemini fallback models exhausted: {last_exc}"
+    return None, ""
 
 
 def _call_openai(prompt: str, system_instruction: str = "") -> tuple[dict[str, Any] | None, str]:
