@@ -29,7 +29,7 @@ class DecompositionResult(BaseModel):
     implementation_features: str
     keywords: list[str] = []
     domain_estimate: str = "Physical Sciences"
-    generation_mode: str = "llm"  # gemini | openai | ollama | nlp_fallback
+    generation_mode: str = "gemini"  # gemini | nlp_fallback
     model_used: str = ""
     warnings: list[str] = []
 

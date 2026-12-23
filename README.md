@@ -73,12 +73,11 @@ paper2project/
 ## Local Setup (VS Code)
 
 ### 1. Environment Variables
-Copy `.env.example` to `.env` and optionally configure an LLM provider:
+Copy `.env.example` to `.env` and configure your Gemini API key:
 - `GEMINI_API_KEY` (Google Gemini via `google-genai`)
-- `OPENAI_API_KEY` (OpenAI API)
-- Or run local **Ollama** (`OLLAMA_BASE_URL=http://localhost:11434`)
+- `GEMINI_MODEL=gemini-3.5-flash-lite`
 
-If no LLM key is configured, Stages 1 & 5 automatically fall back to a clearly labeled **deterministic extractive NLP / evidence-grounded template mode** so the full 5-stage pipeline remains functional and honest.
+If `GEMINI_API_KEY` is not configured (or Gemini is temporarily unavailable), Stages 1 & 5 automatically fall back to a clearly labeled **deterministic extractive NLP / evidence-grounded template mode** so the full 5-stage pipeline remains functional and honest.
 
 ### 2. Backend Setup
 ```bash

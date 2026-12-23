@@ -72,8 +72,7 @@ def _deterministic_decompose(title: str, idea_text: str) -> DecompositionResult:
         f"LLM call failed ({last_err}). Fell back to deterministic extractive NLP."
         if last_err
         else (
-            "No LLM API key (GEMINI_API_KEY / OPENAI_API_KEY) or local Ollama server was detected. "
-            "Decomposition used deterministic extractive NLP. Configure an LLM in .env for deeper semantic decomposition."
+            "GEMINI_API_KEY is not configured. Decomposition used deterministic extractive NLP. Set GEMINI_API_KEY for Gemini-powered semantic decomposition."
         )
     ]
     if len(idea_text.split()) < 20:

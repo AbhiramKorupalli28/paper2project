@@ -150,8 +150,7 @@ def _fallback_roadmap(
                 f"LLM call failed ({get_last_llm_error()}). Roadmap was synthesized directly from the actual retrieved papers, component similarities, and ML prediction."
                 if get_last_llm_error()
                 else (
-                    "No LLM API key (GEMINI_API_KEY / OPENAI_API_KEY) or Ollama server was detected. "
-                    "Roadmap was synthesized directly from the actual retrieved papers, component similarities, and ML prediction."
+                    "GEMINI_API_KEY is not configured. Roadmap was synthesized directly from the actual retrieved papers, component similarities, and ML prediction."
                 )
             )
         ],
