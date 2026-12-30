@@ -43,7 +43,6 @@ function authHeaders(extra = {}) {
   return {
     ...extra,
     Authorization: `Bearer ${token}`,
-    'X-Access-Token': token,
   };
 }
 

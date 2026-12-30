@@ -400,8 +400,7 @@ export default function IdeaInputPage() {
                 )}
               </div>
               <p className="text-[11px] text-[#6e4c11]">
-                Sent as <code className="font-mono">Authorization: Bearer</code> &amp;{' '}
-                <code className="font-mono">X-Access-Token</code>. You can also open this page with{' '}
+                Sent securely as <code className="font-mono">Authorization: Bearer</code>. You can also open this page with{' '}
                 <code className="font-mono">?token=YOUR_TOKEN</code>.
               </p>
             </div>
