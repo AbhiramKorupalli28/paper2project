@@ -10,8 +10,9 @@ import {
   FileText,
   CheckCircle2,
   X,
+  KeyRound,
 } from 'lucide-react';
-import { api } from '../services/api';
+import { api, getAccessToken, setAccessToken } from '../services/api';
 import { usePipeline } from '../context/PipelineContext';
 import { MagneticButton, Reveal } from '../components/MotionPrimitives';
 
@@ -29,6 +30,8 @@ export default function IdeaInputPage() {
   const [pdfUploading, setPdfUploading] = useState(false);
   const [pdfMeta, setPdfMeta] = useState(null);
   const [dragActive, setDragActive] = useState(false);
+  const [tokenInput, setTokenInput] = useState(() => getAccessToken());
+  const [showTokenBox, setShowTokenBox] = useState(() => Boolean(getAccessToken()));
   const fileInputRef = useRef(null);
 
   const { setAnalysis, loading, setLoading, error, setError } = usePipeline();
@@ -61,6 +64,9 @@ export default function IdeaInputPage() {
         warnings: extracted.warnings || [],
       });
     } catch (err) {
+      if (err.status === 401 || /access token/i.test(err.message || '')) {
+        setShowTokenBox(true);
+      }
       setError(err.message || 'Could not extract text from PDF.');
     } finally {
       setPdfUploading(false);
@@ -103,6 +109,9 @@ export default function IdeaInputPage() {
       setAnalysis(result);
       navigate('/decomposition');
     } catch (err) {
+      if (err.status === 401 || /access token/i.test(err.message || '')) {
+        setShowTokenBox(true);
+      }
       setError(err.message || 'Pipeline execution failed.');
     } finally {
       setLoading(false);
@@ -359,6 +368,44 @@ export default function IdeaInputPage() {
               )}
             </AnimatePresence>
           </div>
+
+          {showTokenBox && (
+            <div className="rounded-xl bg-[#fbf5e8] border border-[#e6d2a7] p-4 space-y-2">
+              <label className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#7a5414]">
+                <KeyRound className="w-3.5 h-3.5" />
+                Backend Access Token (P2P_ACCESS_TOKEN)
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="password"
+                  value={tokenInput}
+                  onChange={(e) => {
+                    setTokenInput(e.target.value);
+                    setAccessToken(e.target.value);
+                  }}
+                  placeholder="Paste P2P_ACCESS_TOKEN here (saved in browser)"
+                  className="flex-1 px-3 py-2 rounded-lg bg-white border border-[#dcd9d0] text-xs font-mono text-[#141413] focus:outline-none focus:border-[#b44a2f]"
+                />
+                {tokenInput && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTokenInput('');
+                      setAccessToken('');
+                    }}
+                    className="px-3 py-2 rounded-lg bg-[#efede8] text-xs font-mono text-[#4a4842] hover:bg-[#e2dfd7]"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              <p className="text-[11px] text-[#6e4c11]">
+                Sent as <code className="font-mono">Authorization: Bearer</code> &amp;{' '}
+                <code className="font-mono">X-Access-Token</code>. You can also open this page with{' '}
+                <code className="font-mono">?token=YOUR_TOKEN</code>.
+              </p>
+            </div>
+          )}
 
           {error && (
             <div className="bg-[#f6ebe7] border border-[#e3c7be] rounded-xl p-3.5 text-xs text-[#993d25] flex items-start gap-2.5">
