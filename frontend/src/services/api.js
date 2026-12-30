@@ -27,6 +27,14 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     }).then(handleResponse),
+  extractIdeaPdf: (file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return fetch(`${API_BASE}/pipeline/extract-pdf`, {
+      method: 'POST',
+      body: formData,
+    }).then(handleResponse);
+  },
   runFullPipeline: (payload) =>
     fetch(`${API_BASE}/pipeline/analyze`, {
       method: 'POST',

@@ -1,7 +1,16 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Loader2, SlidersHorizontal, AlertCircle } from 'lucide-react';
+import {
+  Sparkles,
+  Loader2,
+  SlidersHorizontal,
+  AlertCircle,
+  UploadCloud,
+  FileText,
+  CheckCircle2,
+  X,
+} from 'lucide-react';
 import { api } from '../services/api';
 import { usePipeline } from '../context/PipelineContext';
 import { MagneticButton, Reveal } from '../components/MotionPrimitives';
@@ -17,14 +26,66 @@ export default function IdeaInputPage() {
   const [enableLiveApis, setEnableLiveApis] = useState(true);
   const [showParams, setShowParams] = useState(false);
 
+  const [pdfUploading, setPdfUploading] = useState(false);
+  const [pdfMeta, setPdfMeta] = useState(null);
+  const [dragActive, setDragActive] = useState(false);
+  const fileInputRef = useRef(null);
+
   const { setAnalysis, loading, setLoading, error, setError } = usePipeline();
   const navigate = useNavigate();
+
+  const processPdfFile = async (file) => {
+    if (!file) return;
+    setError('');
+    if (!file.name.toLowerCase().endsWith('.pdf')) {
+      setError('Please upload a valid .pdf file.');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setError('PDF file exceeds the 10 MB size limit.');
+      return;
+    }
+
+    setPdfUploading(true);
+    try {
+      const extracted = await api.extractIdeaPdf(file);
+      if (extracted.title) {
+        setTitle(extracted.title);
+      }
+      setIdeaText(extracted.idea_text || '');
+      setPdfMeta({
+        filename: extracted.filename || file.name,
+        page_count: extracted.page_count,
+        word_count: extracted.word_count,
+        truncated: extracted.truncated,
+        warnings: extracted.warnings || [],
+      });
+    } catch (err) {
+      setError(err.message || 'Could not extract text from PDF.');
+    } finally {
+      setPdfUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    const file = e.dataTransfer?.files?.[0];
+    if (file) processPdfFile(file);
+  };
+
+  const clearPdf = () => {
+    setPdfMeta(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     if (ideaText.trim().length < 15) {
-      setError('Please enter a research idea description of at least 15 characters.');
+      setError('Please enter a research idea description of at least 15 characters (or upload a PDF).');
       return;
     }
     setLoading(true);
@@ -56,13 +117,104 @@ export default function IdeaInputPage() {
         </div>
         <h1 className="page-title font-bold text-[#141413] mt-1">Submit Your Research Idea</h1>
         <p className="text-sm text-[#4f4d47] mt-2 max-w-2xl">
-          Describe your problem, proposed methodology, technical concepts, and desired features. All
-          five stages execute sequentially against real scholarly literature and the trained ML model.
+          Type your idea directly or upload a <strong className="text-[#141413]">PDF proposal / abstract</strong> to
+          extract it automatically. Review or edit the text before running all five stages.
         </p>
       </Reveal>
 
       <Reveal delay={0.08}>
         <form onSubmit={handleSubmit} className="glass-panel rounded-2xl p-6 md:p-8 space-y-6">
+          {/* PDF Upload Dropzone */}
+          <div>
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#373632] mb-2">
+              Upload Idea as PDF <span className="text-[#8a8880] normal-case">(optional · max 10 MB)</span>
+            </label>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".pdf,application/pdf"
+              onChange={(e) => processPdfFile(e.target.files?.[0])}
+              className="hidden"
+            />
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => !pdfUploading && fileInputRef.current?.click()}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !pdfUploading) {
+                  e.preventDefault();
+                  fileInputRef.current?.click();
+                }
+              }}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragActive(true);
+              }}
+              onDragLeave={() => setDragActive(false)}
+              onDrop={handleDrop}
+              className={`rounded-xl border-2 border-dashed px-5 py-6 text-center transition-colors cursor-pointer ${
+                dragActive
+                  ? 'border-[#b44a2f] bg-[#f6ebe7]/70'
+                  : 'border-[#dcd9d0] bg-[#fcfbf9] hover:border-[#b44a2f]/60 hover:bg-[#f8f7f4]'
+              }`}
+            >
+              {pdfUploading ? (
+                <div className="flex flex-col items-center gap-2 text-sm text-[#373632]">
+                  <Loader2 className="w-6 h-6 animate-spin text-[#b44a2f]" />
+                  <span>Extracting text from PDF…</span>
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-1.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#efede8] border border-[#dcd9d0] flex items-center justify-center mb-1">
+                    <UploadCloud className="w-5 h-5 text-[#b44a2f]" />
+                  </div>
+                  <div className="text-sm font-medium text-[#141413]">
+                    Drop your research idea PDF here, or <span className="text-[#b44a2f] underline">browse</span>
+                  </div>
+                  <div className="text-[11px] font-mono text-[#64625b]">
+                    Automatically extracts title &amp; text into the editable fields below
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {pdfMeta && (
+              <div className="mt-3 rounded-xl bg-[#e9f0ec] border border-[#c4d6cc] p-3.5 text-xs text-[#1f4e3d]">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <FileText className="w-4 h-4 shrink-0 opacity-75" />
+                    <span className="font-semibold truncate">{pdfMeta.filename}</span>
+                    <span className="font-mono text-[11px] opacity-80 shrink-0">
+                      · {pdfMeta.page_count} {pdfMeta.page_count === 1 ? 'page' : 'pages'} · {pdfMeta.word_count} words
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={clearPdf}
+                    className="p-0.5 rounded hover:bg-black/10 transition-colors shrink-0"
+                    title="Dismiss PDF notice"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                {pdfMeta.warnings?.length > 0 && (
+                  <ul className="mt-2 list-disc list-inside space-y-0.5 text-[#6e4c11]">
+                    {pdfMeta.warnings.map((w, i) => (
+                      <li key={i}>{w}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-widest text-[#8a8880]">
+            <div className="h-px flex-1 bg-[#e4e1d9]" />
+            <span>or type / edit below</span>
+            <div className="h-px flex-1 bg-[#e4e1d9]" />
+          </div>
+
           <div>
             <label className="block text-xs font-mono uppercase tracking-wider text-[#373632] mb-2">
               Research Title
@@ -90,7 +242,7 @@ export default function IdeaInputPage() {
             />
             <div className="flex justify-between text-[11px] font-mono text-[#64625b] mt-1.5">
               <span>More technical detail yields sharper P/O/M/T/F decomposition.</span>
-              <span>{ideaText.trim().split(/\s+/).filter(Boolean).length} words</span>
+              <span>{ideaText.trim().split(/\s+/).filter(Boolean).length} words · {ideaText.length}/6000 chars</span>
             </div>
           </div>
 
@@ -219,7 +371,7 @@ export default function IdeaInputPage() {
             <MagneticButton>
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || pdfUploading}
                 className="inline-flex items-center gap-2.5 px-7 py-3 rounded-xl bg-[#141413] hover:bg-[#2a2926] disabled:opacity-60 text-[#f8f7f4] text-sm font-semibold transition-colors"
               >
                 {loading ? (

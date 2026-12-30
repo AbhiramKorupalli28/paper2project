@@ -6,7 +6,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, File, HTTPException, Query, UploadFile
 from fastapi.responses import Response
 
 from app.core.config import settings
@@ -24,6 +24,7 @@ from app.services.decomposer import decompose_idea
 from app.services.embeddings import index_corpus_status
 from app.services.llm_service import get_active_llm_status
 from app.services.novelty_predictor import get_model_status
+from app.services.pdf_parser import MAX_PDF_BYTES, extract_idea_from_pdf
 from app.services.pipeline_service import run_full_pipeline
 from app.services.report_service import build_pdf_report
 
@@ -96,6 +97,20 @@ def experiments_summary() -> dict[str, Any]:
 def api_decompose(req: DecomposeRequest) -> DecompositionResult:
     try:
         return decompose_idea(req.title, req.idea_text)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.post("/pipeline/extract-pdf")
+async def api_extract_pdf(file: UploadFile = File(...)) -> dict[str, Any]:
+    filename = file.filename or "idea.pdf"
+    if not filename.lower().endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Only .pdf files are supported.")
+    data = await file.read(MAX_PDF_BYTES + 1)
+    if len(data) > MAX_PDF_BYTES:
+        raise HTTPException(status_code=413, detail="PDF file exceeds the 10 MB size limit.")
+    try:
+        return extract_idea_from_pdf(data, filename=filename)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
